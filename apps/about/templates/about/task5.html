@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Aggregation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .stats {
+            margin-top: 20px;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .stats p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Book Aggregation Results</h1>
+
+    <div class="stats">
+        <p><strong>Total Number of Books:</strong> {{ total_books }}</p>
+        <p><strong>Total Price of All Books:</strong> {{ total_price }}</p>
+        <p><strong>Average Price:</strong> {{ average_price }}</p>
+        <p><strong>Maximum Price:</strong> {{ max_price }}</p>
+        <p><strong>Minimum Price:</strong> {{ min_price }}</p>
+    </div>
+
+</body>
+</html>

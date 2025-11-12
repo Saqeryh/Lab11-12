@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 6 - Database Scheme</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .message {
+            background-color: #f0f0f0;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        .message p {
+            font-size: 18px;
+            color: #555;
+        }
+        .list {
+            margin-top: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .list h3 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Task 6: Database Scheme</h1>
+
+    <div class="message">
+        <p>This page shows the database scheme for the Student and Address models.</p>
+        <p>We have created some example data for Student and Address models.</p>
+    </div>
+
+    <div class="list">
+        <h3>Students</h3>
+        <ul>
+            {% for student in students %}
+                <li>{{ student.name }} (Age: {{ student.age }}, Address: {{ student.address.city }})</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Addresses</h3>
+        <ul>
+            {% for address in addresses %}
+                <li>{{ address.city }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Count by City</title>
+</head>
+<body>
+    <h1>Student Count by City</h1>
+    <ul>
+        {% for item in student_count %}
+            <li>{{ item.address__city }}: {{ item.num_students }} students</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
