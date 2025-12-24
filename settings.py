@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-m&$n19#v58!obn-6=)y%tu1-s5n9pnde@h9j1t&zz=3r!pe4cp
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['modular-marleen-unsurely.ngrok-free.dev', '127.0.0.1', 'localhost']
 
 
 # Application definition
@@ -123,3 +123,6 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student M2M Form</title>
+</head>
+<body>
+
+    <h2>Add Student (Many-to-Many)</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit">Save</button>
+        <a href="{% url 'student2_list' %}">Cancel</a>
+    </form>
+
+</body>
+</html>

@@ -1,9 +1,10 @@
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models import Q
 from .models import Book
 from django.db.models import Avg, Max, Min, Sum, Count
 from .models import Student, Address
+from .forms import BookForm
 
 # Create your views here.
 
@@ -13,6 +14,7 @@ def home(request):
 
 def aboutt(request):
     return HttpResponse("about page")
+
 mybook = Book(title = 'Continuous Delivery',
 author = 'J.Humble and D. Farley', edition = 1)
 mybook.save()
@@ -97,3 +99,49 @@ def lookup_query(request):
 class Meta:
         db_table = 'about_book'   
 
+
+def list_books(request):
+    books = Book.objects.all()
+    return render(request, 'about/list_books.html', {'books': books})
+
+def add_book(request):
+    if request.method == 'POST':
+        title = request.POST['title']
+        author = request.POST['author']
+        Book.objects.create(title=title, author=author)
+        return redirect('list_books')
+    return render(request, 'about/add_book.html')
+
+def edit_book(request, id):
+    book = Book.objects.get(id=id)
+    if request.method == 'POST':
+        book.title = request.POST['title']
+        book.author = request.POST['author']
+        book.save()
+        return redirect('list_books')
+    return render(request, 'about/edit_book.html', {'book': book})
+
+def delete_book(request, id):
+    book = Book.objects.get(id=id)
+    book.delete()
+    return redirect('list_books')
+
+def add_book(request):
+    if request.method == 'POST':
+        form = BookForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('list_books')
+    else:
+        form = BookForm()
+    return render(request, 'about/add_book.html', {'form': form})
+def edit_book(request, id):
+    book = get_object_or_404(Book, id=id)
+    if request.method == 'POST':
+        form = BookForm(request.POST, instance=book)
+        if form.is_valid():
+            form.save()
+            return redirect('list_books')
+    else:
+        form = BookForm(instance=book)
+    return render(request, 'about/edit_book.html', {'form': form})

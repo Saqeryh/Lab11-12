@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List (Task 2)</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .tag { background-color: #e2e6ea; padding: 2px 5px; border-radius: 3px; font-size: 0.9em; margin-right: 5px;}
+    </style>
+</head>
+<body>
+
+    <h2>Student List (Many-to-Many)</h2>
+    <a href="{% url 'student2_create' %}">Add New Student</a>
+    <br><br>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Addresses</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.first_name }} {{ student.last_name }}</td>
+                <td>
+                    {% for address in student.addresses.all %}
+                        <span class="tag">{{ address.city }} - {{ address.street }}</span>
+                        <br>
+                    {% empty %}
+                        No addresses assigned.
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

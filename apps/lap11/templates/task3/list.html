@@ -1,0 +1,9 @@
+<h2>Profiles</h2>
+<ul>
+    {% for profile in profiles %}
+        <li>
+            <h3>{{ profile.name }}</h3>
+            <img src="{{ profile.avatar.url }}" alt="{{ profile.name }}" width="150">
+        </li>
+    {% endfor %}
+</ul>

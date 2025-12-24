@@ -1,0 +1,13 @@
+<h1>Publishers and Their Total Book Stock</h1>
+<table>
+    <tr>
+        <th>Publisher Name</th>
+        <th>Total Book Stock</th>
+    </tr>
+    {% for publisher in publishers %}
+    <tr>
+        <td>{{ publisher.name }}</td>
+        <td>{{ publisher.total_stock }}</td>
+    </tr>
+    {% endfor %}
+</table>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django Lab</title>
+    <style>
+        .messages { list-style: none; padding: 0; }
+        .success { background: #d4edda; color: #155724; padding: 10px; }
+        .error { background: #f8d7da; color: #721c24; padding: 10px; }
+        .info { background: #cce5ff; color: #004085; padding: 10px; }
+        nav { margin-bottom: 20px; padding: 10px; background: #eee; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        {% if user.is_authenticated %}
+            <span>Hello, {{ user.username }}</span> | 
+            <a href="{% url 'logout_view' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login_view' %}">Login</a> | 
+            <a href="{% url 'register_view' %}">Register</a>
+        {% endif %}
+    </nav>
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

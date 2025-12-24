@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+</head>
+<body>
+
+    <h2>{% if form.instance.pk %}Update{% else %}Add{% endif %} Student</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit">Save Student</button>
+        <a href="{% url 'student_list' %}">Cancel</a>
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+<h1>Publishers with Specific Book Conditions</h1>
+<table>
+    <tr>
+        <th>Publisher Name</th>
+        <th>Book Count</th>
+    </tr>
+    {% for publisher in publishers %}
+    <tr>
+        <td>{{ publisher.name }}</td>
+        <td>{{ publisher.book_count }}</td>
+    </tr>
+    {% endfor %}
+</table>

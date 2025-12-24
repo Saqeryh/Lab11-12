@@ -18,11 +18,17 @@ from django.contrib import admin
 from django.urls import path,include
 from apps.bookmodule import views  
 from apps.about import views  
+from django.contrib import admin
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('about/', include('apps.about.urls')),
     path('', views.home, name='home'),  
-    path('bookmodule', include("apps.bookmodule.urls")), # just an example
-
+    path('bookmodule/', include("apps.bookmodule.urls")), # just an example
+    path('lap11/', include('apps.lap11.urls')), # Assuming your app is named 'myapp'
 ]
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
